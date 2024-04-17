@@ -21,9 +21,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-api_token = "***REMOVED***"
 # api_token = os.getenv("API_TOKEN_TONI")
-# api_token = os.getenv("API_TOKEN_DIEGO")
+api_token = os.getenv("API_TOKEN_DIEGO")
 
 api = TodoistAPI(api_token)
 
