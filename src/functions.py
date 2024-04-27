@@ -6,14 +6,6 @@ from todoist_api_python.api import TodoistAPI
 import smtplib
 
 import os
-import base64
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
-from google.auth.transport.requests import Request
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
-from google.oauth2.credentials import Credentials
-import pickle
 
 from email.message import EmailMessage
 
@@ -21,8 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# api_token = os.getenv("API_TOKEN_TONI")
-api_token = os.getenv("API_TOKEN_DIEGO")
+api_token = os.getenv("TODOIST_API_TOKEN")
 
 api = TodoistAPI(api_token)
 
@@ -55,7 +46,7 @@ def getTasks():
         "resource_types": json.dumps(['items'])
     }
     response = requests.post("https://api.todoist.com/sync/v9/sync", headers=headers, data=json.dumps(data))
-    print(response.json())
+    # print(response.json())
     all_tasks = response.json()["items"]
     return all_tasks
 
