@@ -107,7 +107,7 @@ HIDDEN_NIGHT_TASKS = [
 HIDDEN_AFTERNOON_TASKS = [
     (TRASH_TASK_ID, [3], 'today at 9 pm', 5, 'minute'),
     (MOUTH_TASK_ID, [3], 'today at 5 pm', 5, 'minute'),
-    (STRETCHING_TASK_ID, [0, 3, 4, 5, 6], 'today at 8 pm', None, None),
+    (STRETCHING_TASK_ID, [0, 3, 4], 'today at 8 pm', None, None),
 ]
 
 # --- Weather ---
