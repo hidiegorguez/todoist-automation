@@ -1,16 +1,15 @@
 <img src="media/logo.png" width="420px">
 
-# Todoist Automation with Python
+# Todoist Automation
 
-Personal Todoist automations with support for Python scripts and Jupyter
-notebooks. The main program reads and modifies real tasks, so it should only be
-run with your own credentials and after reviewing the code that will be
-activated.
+Personal Todoist automations written in Python, with support for Jupyter
+notebooks and manually triggered GitHub Actions workflows. These routines can
+read and modify real Todoist data, so review the code and the selected workflow
+before running them.
 
 ## Requirements
 
-- Python 3.11 recommended. Python 3.10-3.12 should be compatible with the
-	versions pinned in `requirements.txt`.
+- Python 3.11.
 - Git.
 - A Todoist account and an API token.
 - SMTP credentials if email notifications are enabled.
@@ -21,7 +20,7 @@ activated.
 Open PowerShell in the repository folder:
 
 ```powershell
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/hidiegorguez/Todoist.git
 cd Todoist
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -39,7 +38,7 @@ without activating the environment:
 ## macOS or Linux setup
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/hidiegorguez/Todoist.git
 cd Todoist
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -74,8 +73,9 @@ Available variables:
 
 The program loads `.env` automatically through `python-dotenv`. You do not
 need to export these variables manually when running from the project root.
-Set the same key as the `SIMILAR_TASKS_ENCRYPTION_KEY` GitHub Actions secret. The
-key must be kept stable so existing cache entries can be decrypted.
+For GitHub Actions, add the required values as repository or environment
+secrets. Keep `SIMILAR_TASKS_ENCRYPTION_KEY` stable so existing cache entries
+can be decrypted.
 
 ## Run the program
 
@@ -92,8 +92,20 @@ On Windows, you can also use the interpreter directly:
 ```
 
 The daily execution changes Todoist data and may send emails. For a first
-test, use a test account or review the method you are going to uncomment
-before running it.
+test, use a test account or review the routines called by `main.py` before
+running it.
+To enable gym comment synchronization in the daily run, fill in the
+back/biceps, chest/triceps, and shoulders/arms task IDs in
+`todoist_automation/config.py`. The legs task does not participate in comment
+synchronization.
+
+## GitHub Actions
+
+The workflows in `.github/workflows/` are started manually from the repository's
+Actions tab (`workflow_dispatch`). They run the daily, hidden afternoon tasks,
+hidden night tasks, SuperBet, and weather automations. Configure the secrets
+required by the workflow before starting it; the daily workflow also commits
+updated similar-task cache data back to the repository.
 
 ## Use the notebooks
 
@@ -122,16 +134,22 @@ You can check script syntax with:
 python -m py_compile main.py (Get-ChildItem -Recurse -Filter *.py todoist_automation)
 ```
 
-See `AGENTS.md` for automated-work and collaboration guidelines.
+See `.github/copilot-instructions.md` for repository-specific contributor and
+Copilot guidance.
 
 ## Security
 
-`.env`, virtual environment folders, and their variants are ignored by Git.
-`.env.example` contains only variable names and should be committed.
+`.env`, `.env.*` (except `.env.example`), and virtual environment folders are
+ignored by Git. `.env.example` contains variable names without values and
+should be committed. Never commit credentials, personal data, or notebook
+outputs containing private information.
 
-If a credential is published accidentally, revoke it and generate a new one
-immediately. Deleting the file in a later commit does not necessarily remove
-the credential from Git history.
+If a credential is exposed, revoke or rotate it immediately; deleting it from
+the latest version does not invalidate it or remove it from Git history. If
+history cleanup is needed, coordinate a history rewrite (for example with
+`git-filter-repo`) and force-push the cleaned refs. This disrupts existing
+clones and does not replace credential rotation; GitHub may also retain cached
+views, so follow its sensitive-data removal guidance when necessary.
 
 ## Main structure
 
@@ -140,6 +158,9 @@ the credential from Git history.
 ├── main.py                       # Thin entry point: builds the client and calls an automation
 ├── requirements.txt              # Pinned Python dependencies
 ├── .env.example                  # Public configuration template
+├── .github/
+│   ├── copilot-instructions.md   # Shared contributor and Copilot guidance
+│   └── workflows/                # Manually triggered GitHub Actions
 ├── data/                         # Working data (e.g. similar-tasks cache)
 ├── media/                        # Visual assets
 ├── notebooks/                    # Jupyter notebooks
@@ -153,8 +174,8 @@ the credential from Git history.
     └── utils/                    # Small stateless helpers (dates, labels, report body)
 ```
 
-## CI automation
+## GitHub Actions secrets
 
-If `main.py` runs through GitHub Actions, configure the variables as GitHub
-Actions Secrets and pass them to the job. Never store their values in the
-workflow or repository.
+Add the credentials required by each workflow under the repository's Actions
+secrets settings. The workflows expose them to the process as environment
+variables; never put their values in workflow files or the repository.

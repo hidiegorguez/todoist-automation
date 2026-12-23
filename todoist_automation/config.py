@@ -41,6 +41,12 @@ LOCAL_TIMEZONE = "Europe/Madrid"
 LAUNDRY_TASK_ID = "6gR398xx9PRfJwRQ"
 IRONING_TASK_ID = "6hx9fP6WrC7JJcxc"
 
+# --- Gym comment synchronization ---
+GYM_BACK_TASK_ID = "69XXmhcRfW9CrV84"
+GYM_CHEST_TASK_ID = "69XXGhq4v68W4M8x"
+GYM_LEGS_TASK_ID = "69XWmJRHM6HjRW5Q"  # No comment synchronization is needed for this task.
+GYM_SHOULDERS_TASK_ID = "69XXQqxcxV4H4Ph4"
+
 # --- Weekly deadlines ---
 WEEKLY_PRIORITY_EXEMPT_PROJECT_ID = "6VW5PFC4hgwP8RVP"
 
@@ -235,7 +241,7 @@ HIDDEN_NIGHT_TASKS = [
 HIDDEN_AFTERNOON_TASKS = [
     (TRASH_TASK_ID, [3], 'today at 9 pm', 5, 'minute'),
     (MOUTH_TASK_ID, [3], 'today at 5 pm', 5, 'minute'),
-    (STRETCHING_TASK_ID, [0, 3, 4, 5, 6], 'today at 8 pm', None, None),
+    (STRETCHING_TASK_ID, [0, 3, 4], 'today at 8 pm', None, None),
 ]
 
 # --- Weather ---
