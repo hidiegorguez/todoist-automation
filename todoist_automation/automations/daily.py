@@ -8,6 +8,7 @@ from todoist_automation.daily_tasks import (
     capitalization,
     duration_labels,
     fantasy,
+    gym_comments,
     inbox_cleanup,
     ironing,
     permanent_tasks,
@@ -40,6 +41,7 @@ def run_daily(tf, address):
         capitalization_msgs = capitalization.capitalize_titles(tf, all_tasks)
         birthday_msgs = birthdays.apply_birthday_labels(tf, all_tasks)
         suitcase_msgs, expenses_msgs = vacations.process_vacation_tasks(tf, all_tasks, today)
+        gym_comment_msgs = gym_comments.sync_gym_comments(tf)
 
         for task_id, active_weekdays, due_string, duration, duration_unit in config.RECURRING_TOGGLE_TASKS:
             recurring_toggles.reset_recurring_task(
@@ -60,6 +62,7 @@ def run_daily(tf, address):
             'Tasks to add birthday labels:': birthday_msgs,
             'New suitcase tasks:': suitcase_msgs,
             'New expenses tasks': expenses_msgs,
+            'Gym comments synchronized:': gym_comment_msgs,
             'Ironing scheduled after laundry:': ironing_msgs,
             'Protein task scheduled:': protein_msgs,
             'Weekly deadlines updated:': weekly_deadlines_msgs,

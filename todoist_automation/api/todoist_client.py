@@ -565,6 +565,35 @@ class TodoistFunctions:
         except Exception as e:
             self._handle_exception(e)
 
+    def update_comment(self, comment_id: str, content: str):
+        """
+        Update an existing comment without changing its ID or creating another.
+
+        Args:
+            comment_id: ID of the comment to update.
+            content: Replacement comment content.
+
+        Returns:
+            dict: The updated comment returned by Todoist.
+
+        Raises:
+            TodoistException: If the request fails.
+        """
+        try:
+            def _update_comment():
+                response = requests.post(
+                    f"https://api.todoist.com/api/v1/comments/{comment_id}",
+                    headers={"Authorization": f"Bearer {self.api_token}"},
+                    json={"content": content},
+                    timeout=15,
+                )
+                response.raise_for_status()
+                return response.json()
+
+            return self._execute_with_retry("update_comment", _update_comment)
+        except Exception as e:
+            self._handle_exception(e)
+
     def add_reminder(self, task_id: str, minute_offset: int) -> bool:
         """
         Add a relative reminder to a task.
