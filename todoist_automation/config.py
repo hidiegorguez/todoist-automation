@@ -32,6 +32,7 @@ SUITCASE_REFERENCE_TASK_ID = "69xHX9fhRF5Rq964"
 
 # --- Recurring toggle tasks ---
 COUNTER_TASK_ID = "6W4Q22F3fgF7mMf6"
+CREATINE_TASK_ID = "6jH3845r3gPR42Xg"
 BREAKFAST_TASK_ID = "6fwqMHR8Q59j76Jc"
 RAISED_TASK_ID = "6cX627cCPMmWf9c3"
 WATER_TASK_ID = "683VjRQ5j9GmCx94"
@@ -99,6 +100,7 @@ TRASH_TASK_ID = "6hWpCqC7FrpPVJQx"
 # Entries: (task_id, active_weekdays (0=Monday), due_string, duration, duration_unit)
 RECURRING_TOGGLE_TASKS = [
     (COUNTER_TASK_ID, list(range(7)), 'today at 6 am', None, None),
+    (CREATINE_TASK_ID, list(range(7)), 'today at 9 am', None, None),
     (BREAKFAST_TASK_ID, [0, 1, 3, 5, 6], 'today at 9 am', None, None),
     (RAISED_TASK_ID, [2, 4], 'today at 8 am', None, None),
     (WATER_TASK_ID, [0, 1, 3, 5, 6], 'today at 11 am', 540, 'minute'),
